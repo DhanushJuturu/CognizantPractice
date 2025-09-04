@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	
+	<table border=1>
+		<tr> 
+			<th>Name</th>
+			<th>Location</th>
+			<th>department</th>
+		</tr>
+		
+		<tr th:each="hospital : ${hospitals}">
+		<td th:text="${hospital.name}"></td>	
+		<td th:text="${hospital.location}"></td>	
+		</tr>	
+	</table>
+	
+	<a href="/hospitals/h_new">Add New Hospital</a>
+</body>
+</html>

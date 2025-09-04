@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<table border="1">
+<tr>
+<th>ID</th><th>Name</th><th>Age</th><th>Disease</th><th>Actions</th>
+</tr>
+<tr th:each="patient : ${patients}">
+<td th:text="${patient.id}"></td>
+<td th:text="${patient.name}"></td>
+<td th:text="${patient.age}"></td>
+<td th:text="${patient.disease}"></td>
+<td><a th:href="@{'/patients/edit/' + ${patient.id}}">Edit</a>
+	<a th:href="@{'/patients/delete/' + ${patient.id}}">Delete</a>
+
+</td>
+<td>
+</td>
+</tr>
+</table>
+ 
+ 
+ <a href="/patients/new">Add new Patient</a>
+ 
+</body>
+</html>
